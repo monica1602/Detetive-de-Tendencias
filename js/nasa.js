@@ -51,7 +51,7 @@
     if (c.fim - c.inicio + 1 < 10) return 'Escolha pelo menos 10 anos para investigar uma tendência.';
     if (c.area) {
       var dl = c.area[2] - c.area[0], dn = c.area[3] - c.area[1];
-      if (dl < 2 || dn < 2 || dl > 10 || dn > 10) return 'A área deve ter entre 2° e 10° de lado (limite da API NASA POWER).';
+      if (dl < 2 - 1e-6 || dn < 2 - 1e-6 || dl > 10 + 1e-6 || dn > 10 + 1e-6) return 'A área deve ter entre 2° e 10° de lado (limite da API NASA POWER).';
       if (c.area[0] < -90 || c.area[2] > 90) return 'A área passa dos polos. Escolha um lugar mais perto do equador.';
     } else if (!c.ponto) return 'Escolha um local no mapa.';
     return null;
