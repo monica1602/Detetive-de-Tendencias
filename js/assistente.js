@@ -75,6 +75,7 @@
     if (ult) return { inicio: Math.max(anoMin, anoMax - Number(ult[1]) + 1), fim: anoMax };
     if (anos.length >= 2) return { inicio: Math.max(anoMin, Math.min(anos[0], anos[1])), fim: Math.min(anoMax, Math.max(anos[0], anos[1])) };
     if (anos.length === 1 && /desde|a partir/.test(t)) return { inicio: Math.max(anoMin, anos[0]), fim: anoMax };
+    if (anos.length === 1 && /\b(ate|antes de)\b/.test(t)) return { inicio: anoMin, fim: Math.min(anoMax, anos[0]) };
     return null;
   }
 
