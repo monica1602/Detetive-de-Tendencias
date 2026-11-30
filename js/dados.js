@@ -59,7 +59,7 @@
     { id: 'pantanal', nome: 'Pantanal', area: [-20, -58, -16, -55], chaves: ['pantanal'] },
     { id: 'sul', nome: 'Pampa gaúcho', area: [-32, -56, -29, -52], chaves: ['pampa', 'rio grande do sul', 'gaucho', 'gaúcho', 'porto alegre'] },
     { id: 'sp', nome: 'São Paulo (cidade)', ponto: [-23.55, -46.63], chaves: ['sao paulo', 'são paulo', 'sp'] },
-    { id: 'rio', nome: 'Rio de Janeiro (cidade)', ponto: [-22.91, -43.17], chaves: ['rio de janeiro', 'rio'] },
+    { id: 'rio', nome: 'Rio de Janeiro (cidade)', ponto: [-22.91, -43.17], chaves: ['rio de janeiro'] },
     { id: 'brasilia', nome: 'Brasília', ponto: [-15.79, -47.88], chaves: ['brasilia', 'brasília', 'distrito federal'] },
     { id: 'recife', nome: 'Recife', ponto: [-8.05, -34.88], chaves: ['recife', 'pernambuco'] },
     { id: 'atlantico', nome: 'Oceano Atlântico Sul (ao largo de SP e RJ)', ponto: [-25, -40], chaves: ['atlantico', 'atlântico', 'oceano', 'mar'] }
