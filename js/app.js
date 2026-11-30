@@ -376,7 +376,7 @@
   function baixarCsv(u, v) {
     var linhas = ['# Detetive de Tendências — ' + v.nome + ' (' + v.unidade + ')', '# Fonte: NASA POWER — ' + u.dados.map(function (d) { return d.url; }).join(' ; '), 'regiao,ano,mes,valor'];
     u.dados.forEach(function (d, i) {
-      d.registros.forEach(function (r) { if (r.ano >= u.opcoes.inicio && r.ano <= u.opcoes.fim) linhas.push('"' + u.locais[i].nome.replace(/"/g, "'") + '",' + r.ano + ',' + r.mes + ',' + (r.valor === null ? '' : r.valor.toFixed(4))); });
+      d.registros.forEach(function (r) { if (r.ano >= u.opcoes.inicio && r.ano <= u.opcoes.fim) linhas.push('"' + u.locais[i].nome.replace(/"/g, "'").replace(/^[=+\-@\t\r]/, "'$&") + '",' + r.ano + ',' + r.mes + ',' + (r.valor === null ? '' : r.valor.toFixed(4))); });
     });
     var blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8' }), a = el('a', { href: URL.createObjectURL(blob), download: 'detetive-' + u.opcoes.variavel + '-' + u.opcoes.inicio + '-' + u.opcoes.fim + '.csv' });
     document.body.appendChild(a); a.click(); a.remove();
