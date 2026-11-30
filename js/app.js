@@ -133,9 +133,10 @@
     }
     if (modo() === 'area') {
       var h = lado() / 2, la = Math.max(-90 + h, Math.min(90 - h, local.centro[0]));
-      return { area: [round2(la - h), round2(local.centro[1] - h), round2(la + h), round2(local.centro[1] + h)] };
+      var lo = Math.max(-180 + h, Math.min(180 - h, ((local.centro[1] + 540) % 360) - 180));
+      return { area: [round2(la - h), round2(lo - h), round2(la + h), round2(lo + h)] };
     }
-    return { ponto: local.centro };
+    return { ponto: [local.centro[0], ((local.centro[1] + 540) % 360) - 180] };
   }
 
   function definirLocal(qual, local) {
