@@ -360,13 +360,13 @@
       }
     });
     var a0 = u.analises[0];
-    Plotly.newPlot('g-serie', traces, Object.assign({}, base, { title: { text: a0.escala === 'anual' ? 'Etapa 4 · Série histórica (médias anuais)' : 'Etapa 4 · Anomalias mensais (referência 1991–2020)', font: { size: 15 } }, yaxis: { title: { text: (a0.escala === 'anual' ? '' : 'Anomalia, ') + v.unidade } } }), cfg);
+    Plotly.newPlot('g-serie', traces, Object.assign({}, base, { title: { text: a0.escala === 'anual' ? 'Etapa 4 · Série histórica (médias anuais)' : 'Etapa 4 · Anomalias mensais (referência ' + a0.refInicio + '–' + a0.refFim + ')', font: { size: 15 } }, yaxis: { title: { text: (a0.escala === 'anual' ? '' : 'Anomalia, ') + v.unidade } } }), cfg);
 
     var anos = {};
     a0.anomalias.forEach(function (p) { (anos[p.ano] = anos[p.ano] || []).push(p.anomalia); });
     var xs = Object.keys(anos).map(Number).filter(function (k) { return anos[k].length === 12; }), ys = xs.map(function (k) { return E.media(anos[k]); });
     Plotly.newPlot('g-anomalias', [{ x: xs, y: ys, type: 'bar', marker: { color: ys.map(function (y) { return y >= 0 ? '#d9622b' : '#0b5cad'; }) }, name: 'Anomalia anual' }],
-      Object.assign({}, base, { title: { text: 'Anomalia anual em relação a 1991–2020', font: { size: 15 } }, yaxis: { title: { text: v.unidade } }, showlegend: false }), cfg);
+      Object.assign({}, base, { title: { text: 'Anomalia anual em relação a ' + u.analises[0].refInicio + '–' + u.analises[0].refFim, font: { size: 15 } }, yaxis: { title: { text: v.unidade } }, showlegend: false }), cfg);
     var regs = u.dados[0].registros.filter(function (r) { return r.ano >= u.opcoes.inicio && r.ano <= u.opcoes.fim; });
     var clima = E.climatologiaMensal(regs, -Infinity, Infinity), meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     Plotly.newPlot('g-clima', [{ x: meses, y: clima, type: 'bar', marker: { color: '#2e8b57' }, name: 'Média do mês' }],

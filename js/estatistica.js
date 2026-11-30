@@ -241,10 +241,15 @@
     var regs = registros.filter(function (r) { return (!o.anoInicio || r.ano >= o.anoInicio) && (!o.anoFim || r.ano <= o.anoFim); });
     var q = qualidade(regs), avisos = [];
     var anos = mediasAnuais(regs, 12);
+    var nRef = regs.filter(function (x) { return x.ano >= o.refInicio && x.ano <= o.refFim && x.valor !== null; }).length;
+    if (regs.length && nRef < 120) {
+      o.refInicio = regs[0].ano; o.refFim = regs[regs.length - 1].ano;
+      avisos.push('O período analisado tem menos de 10 anos dentro da referência 1991–2020; as anomalias usam a média do próprio período (' + o.refInicio + '–' + o.refFim + ').');
+    }
     var anom = anomalias(regs, o.refInicio, o.refFim);
-    if (o.refInicio < (regs[0] || {}).ano || o.refFim > (regs[regs.length - 1] || {}).ano)
+    if (nRef >= 120 && (o.refInicio < regs[0].ano || o.refFim > regs[regs.length - 1].ano))
       avisos.push('O período de referência das anomalias não está todo dentro do período analisado; as anomalias usam só os anos disponíveis dele.');
-    var r = { escala: o.escala, alfa: o.alfa, qualidade: q, anuais: anos, anomalias: anom, avisos: avisos, forcaSazonal: forcaSazonal(regs) };
+    var r = { escala: o.escala, alfa: o.alfa, refInicio: o.refInicio, refFim: o.refFim, qualidade: q, anuais: anos, anomalias: anom, avisos: avisos, forcaSazonal: forcaSazonal(regs) };
 
     if (o.escala === 'anual') {
       if (anos.length < 10) { r.erro = 'São necessários pelo menos 10 anos completos para estimar uma tendência anual. Escolha um período maior.'; return r; }
