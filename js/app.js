@@ -151,7 +151,7 @@
     var g = geometria(loc), cor = CORES[qual];
     camadas[qual] = g.area ? L.rectangle([[g.area[0], g.area[1]], [g.area[2], g.area[3]]], { color: cor, weight: 2, fillOpacity: 0.12 })
       : L.circleMarker(g.ponto, { radius: 9, color: cor, fillColor: cor, fillOpacity: 0.7 });
-    camadas[qual].bindTooltip((qual === 'a' ? 'Região A: ' : 'Região B: ') + loc.nome).addTo(mapa);
+    camadas[qual].bindTooltip((qual === 'a' ? 'Região A: ' : 'Região B: ') + esc(loc.nome)).addTo(mapa);
   }
 
   function descreverGeo(g) {
