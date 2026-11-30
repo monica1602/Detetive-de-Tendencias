@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detetive de Tendências — investigue mudanças na Terra com dados da NASA</title>
+  <meta name="description" content="Escolha um lugar e uma variável ambiental e descubra, com dados da NASA e testes estatísticos, se há tendência, de quanto e com que certeza.">
+  <link rel="icon" href="img/lupa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="#inicio"><img src="img/lupa.svg" alt="" width="34" height="34"><span>Detetive de <b>Tendências</b></span></a>
+    <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#investigar">Investigar</a>
+      <a href="#casos">Casos</a>
+      <a href="#assistente">Assistente</a>
+      <a href="#metodo">Método</a>
+      <a href="#proposta">Proposta</a>
+      <a href="#glossario">Glossário</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- INÍCIO -->
+    <section id="inicio" class="pagina" data-pagina>
+      <div class="heroi">
+        <div>
+          <p class="sobretitulo">NASA Space Apps Challenge 2026 · Seja um Detetive de Tendências do Sistema Terrestre!</p>
+          <h1>A Terra está mudando. <span>Onde, quanto e com que certeza?</span></h1>
+          <p class="lead">Escolha um lugar no mapa e uma variável ambiental. O Detetive busca os dados da NASA, calcula a tendência, testa se ela é estatisticamente significativa e explica o resultado em linguagem simples.</p>
+          <div class="acoes">
+            <a class="botao" href="#investigar">Começar uma investigação</a>
+            <a class="botao secundario" href="#casos">Ver casos prontos</a>
+          </div>
+          <p class="nota">Dados reais da API NASA POWER (1981–2025). Sem login, sem instalar nada, no computador ou no celular.</p>
+        </div>
+        <img class="heroi-img" src="img/terra.svg" alt="Ilustração da Terra com uma lupa e um gráfico de tendência subindo">
+      </div>
+
+      <h2>Como funciona</h2>
+      <ol class="fluxo">
+        <li><b>01</b><span>Escolha uma região no mapa</span></li>
+        <li><b>02</b><span>Escolha uma variável da NASA</span></li>
+        <li><b>03</b><span>Veja a série histórica</span></li>
+        <li><b>04</b><span>Calcule tendência e significância</span></li>
+        <li><b>05</b><span>Entenda e compartilhe o resultado</span></li>
+      </ol>
+
+      <h2>As perguntas que todo resultado responde</h2>
+      <div class="grade-cartoes" id="perguntas-desafio"></div>
+
+      <div class="aviso-honesto">
+        <h2>Nosso compromisso</h2>
+        <p>Não basta dizer que uma variável subiu ou desceu. Cada resultado mostra <b>onde</b> a mudança ocorreu, <b>qual</b> foi sua magnitude, <b>se</b> há evidência estatística suficiente e <b>quais</b> são as limitações. Os números são calculados no seu navegador por métodos publicados e testados; nada é inventado.</p>
+      </div>
+    </section>
+
+    <!-- INVESTIGAR -->
+    <section id="investigar" class="pagina" data-pagina hidden>
+      <h1>Investigação</h1>
+      <p class="lead">Siga as etapas. Os resultados aparecem logo abaixo.</p>
+      <form id="form-investigacao" class="investigacao" novalidate>
+        <fieldset class="etapa">
+          <legend><b>1</b> Escolha o mistério</legend>
+          <label for="pergunta">Qual é a sua pergunta? <small>(opcional, aparece no relatório)</small></label>
+          <input id="pergunta" type="text" placeholder="Ex.: A temperatura da Amazônia está aumentando?">
+          <div class="chips" id="chips-casos" aria-label="Exemplos prontos"></div>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><b>2</b> Escolha a localização</legend>
+          <div class="linha">
+            <label class="campo">Região pronta
+              <select id="regiao-pronta"><option value="">Clique no mapa ou escolha…</option></select>
+            </label>
+            <label class="campo">Buscar lugar
+              <span class="busca"><input id="busca-lugar" type="search" placeholder="Ex.: Curitiba"><button type="button" id="botao-buscar">Buscar</button></span>
+            </label>
+          </div>
+          <div id="mapa" role="application" aria-label="Mapa: clique para escolher o local"></div>
+          <div class="linha">
+            <fieldset class="opcoes"><legend>Tipo de recorte</legend>
+              <label><input type="radio" name="modo" value="ponto" checked> Ponto (célula de ~50 km)</label>
+              <label><input type="radio" name="modo" value="area"> Área (média da grade)</label>
+            </fieldset>
+            <label class="campo" id="campo-lado" hidden>Lado da área: <output id="lado-valor">4</output>°
+              <input id="lado" type="range" min="2" max="10" step="1" value="4">
+            </label>
+          </div>
+          <p class="coordenadas" id="coordenadas" aria-live="polite">Nenhum local escolhido.</p>
+          <label class="comparar"><input type="checkbox" id="comparar"> Comparar com uma segunda região</label>
+          <p class="nota" id="dica-comparar" hidden>Com a comparação ligada, o próximo clique no mapa marca a <b>região B</b> (laranja). Clique de novo para trocar.</p>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><b>3</b> Selecione as evidências</legend>
+          <label class="campo">Variável ambiental
+            <select id="variavel"></select>
+          </label>
+          <div class="cartao-variavel" id="cartao-variavel"></div>
+        </fieldset>
+
+        <fieldset class="etapa">
+          <legend><b>4</b> Defina o passado a investigar</legend>
+          <div class="linha">
+            <label class="campo">Ano inicial <input id="ano-inicio" type="number" min="1981" max="2025" value="1981"></label>
+            <label class="campo">Ano final <input id="ano-fim" type="number" min="1981" max="2025" value="2025"></label>
+            <label class="campo">Escala
+              <select id="escala">
+                <option value="anual">Médias anuais (recomendada)</option>
+                <option value="mensal">Meses, com ajuste sazonal</option>
+              </select>
+            </label>
+            <label class="campo">Significância (α)
+              <select id="alfa"><option value="0.1">0,10</option><option value="0.05" selected>0,05</option><option value="0.01">0,01</option></select>
+            </label>
+          </div>
+          <button class="botao grande" type="submit" id="botao-investigar">Investigar</button>
+          <p class="erro" id="erro-form" role="alert" hidden></p>
+        </fieldset>
+      </form>
+
+      <div id="resultado" class="resultado" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- CASOS -->
+    <section id="casos" class="pagina" data-pagina hidden>
+      <h1>Estudos de caso</h1>
+      <p class="lead">Cinco investigações com dados reais da NASA POWER, já salvos no site. Funcionam mesmo se a API estiver fora do ar. Os resultados são calculados na hora, ao abrir cada caso.</p>
+      <div class="grade-casos" id="lista-casos"></div>
+    </section>
+
+    <!-- ASSISTENTE -->
+    <section id="assistente" class="pagina" data-pagina hidden>
+      <h1>Assistente do Detetive</h1>
+      <p class="lead">Pergunte em português. O assistente escolhe região, variável e período, roda a análise e explica o resultado.</p>
+      <p class="aviso-pequeno"><b>Como ele funciona:</b> é um assistente por regras, sem IA generativa. Ele só traduz a pergunta em uma consulta; todos os números vêm do módulo estatístico e dos dados da NASA. Se não entender, ele pede ajuda em vez de adivinhar.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form">
+        <label class="visualmente-oculto" for="chat-entrada">Sua pergunta</label>
+        <input id="chat-entrada" type="text" autocomplete="off" placeholder="Ex.: Está chovendo menos no Nordeste desde 1990?">
+        <button class="botao" type="submit">Perguntar</button>
+      </form>
+      <div class="chips" id="chips-assistente"></div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section id="metodo" class="pagina" data-pagina hidden>
+      <h1>Método científico</h1>
+      <p class="lead">Como os dados são preparados e como a tendência é testada.</p>
+      <div class="colunas">
+        <article class="bloco">
+          <h2>1. Preparação dos dados</h2>
+          <ul>
+            <li><b>Valores inválidos:</b> a NASA POWER marca ausências com −999; esses meses viram "ausente".</li>
+            <li><b>Área:</b> média dos pontos de grade ponderada pelo cosseno da latitude (células perto dos polos são menores).</li>
+            <li><b>Médias anuais:</b> só entram anos com os 12 meses completos.</li>
+            <li><b>Anomalias:</b> valor do mês menos a média do mesmo mês em 1991–2020 (normal climatológica da OMM). Isso remove o ciclo sazonal.</li>
+            <li><b>Qualidade:</b> o painel mostra quantos meses faltam e quanto da variação é sazonal.</li>
+          </ul>
+        </article>
+        <article class="bloco">
+          <h2>2. Testes de tendência</h2>
+          <ul>
+            <li><b>Mann-Kendall</b> (bilateral, com correção de empates): decide se há tendência monotônica. É o critério principal da conclusão.</li>
+            <li><b>Theil-Sen:</b> inclinação robusta (mediana das inclinações entre pares), com intervalo de confiança de Sen/Gilbert.</li>
+            <li><b>Regressão linear</b> por mínimos quadrados: segunda opinião sobre direção e magnitude, com IC pela t de Student.</li>
+            <li><b>Escala mensal:</b> Mann-Kendall sazonal (Hirsch et al., 1982) e regressão nas anomalias mensais.</li>
+          </ul>
+        </article>
+        <article class="bloco">
+          <h2>3. Cuidados científicos</h2>
+          <ul>
+            <li><b>Autocorrelação:</b> calculada nos resíduos. Se r₁ passar de 1,96/√n, a conclusão usa o Mann-Kendall com pré-branqueamento livre de tendência (Yue &amp; Wang, 2002), e a regressão ganha IC com n efetivo (Santer et al., 2000).</li>
+            <li><b>Amostra mínima:</b> pelo menos 10 anos.</li>
+            <li><b>Concordância:</b> se regressão e Mann-Kendall discordarem, o site avisa.</li>
+            <li><b>Importância prática:</b> a mudança total é comparada com a variação natural entre anos.</li>
+            <li><b>Comparações múltiplas:</b> ao comparar regiões, o site lembra que mais testes aumentam a chance de falso positivo.</li>
+            <li><b>Causalidade:</b> o site nunca afirma a causa de uma tendência.</li>
+          </ul>
+        </article>
+        <article class="bloco">
+          <h2>4. Verificação</h2>
+          <p>O módulo estatístico (<code>js/estatistica.js</code>) é testado automaticamente contra <b>scipy</b> (regressão, Theil-Sen, distribuições) e <b>pymannkendall</b> (Mann-Kendall, sazonal, pré-branqueamento), usando séries reais da NASA POWER. As diferenças ficam abaixo de 10⁻⁶.</p>
+          <p>Referências: Mann (1945); Kendall (1975); Sen (1968); Hirsch, Slack &amp; Smith (1982); Yue &amp; Wang (2002); Santer et al. (2000); Wilks, <i>Statistical Methods in the Atmospheric Sciences</i>.</p>
+        </article>
+      </div>
+
+      <h2>Fontes de dados da NASA avaliadas</h2>
+      <p>Diferença entre tipos: <b>observação</b> (medida pelo satélite), <b>produto derivado</b> (calculado a partir de observações), <b>reanálise</b> (observações combinadas com modelo) e <b>modelo</b>. Informações conferidas nos sites oficiais; verifique a página de cada fonte antes de usar.</p>
+      <div class="tabela-rolagem"><table id="tabela-fontes"></table></div>
+
+      <h2>Variáveis disponíveis no protótipo</h2>
+      <div class="tabela-rolagem"><table id="tabela-variaveis"></table></div>
+    </section>
+
+    <!-- PROPOSTA -->
+    <section id="proposta" class="pagina" data-pagina hidden>
+      <h1>A proposta para o desafio</h1>
+      <p class="lead">O caminho da ideia ao protótipo: diagnóstico, 10 soluções comparadas, a escolhida, MVP de 48 horas, riscos e pitch.</p>
+      <nav class="sumario" aria-label="Partes da proposta">
+        <a href="#p-a">A. Diagnóstico</a><a href="#p-b">B–C. Dez soluções e matriz</a><a href="#p-d">D–E. Escolha</a><a href="#p-f">F. Arquitetura</a><a href="#p-i">I. MVP 48 h</a><a href="#p-k">K. Riscos</a><a href="#p-l">L. Pitch</a><a href="#p-m">M. Próximos passos</a>
+      </nav>
+
+      <article id="p-a" class="bloco">
+        <h2>A. Diagnóstico do desafio</h2>
+        <p>A Terra muda de forma diferente em cada lugar: uma variável pode subir numa região e cair em outra. E nem toda variação é tendência — ciclos sazonais, El Niño e anos atípicos podem enganar. O desafio pede uma ferramenta que encontre <b>onde</b> há mudança, <b>quanto</b> ela é e <b>se</b> é estatisticamente significativa.</p>
+        <div class="tabela-rolagem"><table>
+          <thead><tr><th>Dificuldade</th><th>Como o Detetive resolve</th></tr></thead>
+          <tbody>
+            <tr><td>Milhares de conjuntos de dados</td><td>Catálogo curto de 13 variáveis explicadas; assistente recomenda a variável.</td></tr>
+            <tr><td>Acesso e processamento complexos</td><td>API NASA POWER sem login, já em séries mensais.</td></tr>
+            <tr><td>Resoluções diferentes</td><td>Uma única grade (~50 km) e resolução sempre informada.</td></tr>
+            <tr><td>Comparar regiões</td><td>Modo de comparação de duas regiões no mesmo gráfico.</td></tr>
+            <tr><td>Ciclos sazonais</td><td>Médias anuais ou anomalias e Mann-Kendall sazonal.</td></tr>
+            <tr><td>Flutuação natural × tendência</td><td>Teste de significância e comparação com a variação entre anos.</td></tr>
+            <tr><td>Aplicar testes corretamente</td><td>Autocorrelação verificada e tratada; dois métodos independentes.</td></tr>
+            <tr><td>Interpretar resultados</td><td>Texto em linguagem simples e glossário.</td></tr>
+            <tr><td>Falta de ferramentas sem programação</td><td>Tudo no navegador, em português, no celular.</td></tr>
+            <tr><td>Comunicar incertezas</td><td>Intervalo de confiança, avisos e limitações em todo resultado.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article id="p-b" class="bloco">
+        <h2>B. Dez soluções propostas</h2>
+        <div class="grade-solucoes" id="lista-solucoes"></div>
+        <h2>C. Matriz comparativa</h2>
+        <p>Notas de 1 a 5 dadas pela equipe. <b>São opiniões justificadas, não resultados científicos.</b> Os pesos valorizam o núcleo do desafio (aderência e rigor, peso 3) e a viabilidade em 48 h (peso 2). Mude os pesos para ver como a classificação muda.</p>
+        <div class="pesos" id="pesos"></div>
+        <div class="tabela-rolagem"><table id="matriz" class="matriz"></table></div>
+      </article>
+
+      <article id="p-d" class="bloco">
+        <h2>D. Três melhores soluções</h2>
+        <div class="tabela-rolagem"><table id="tres-melhores"></table></div>
+        <h2>E. Escolha recomendada</h2>
+        <div id="escolha"></div>
+      </article>
+
+      <article id="p-f" class="bloco">
+        <h2>F. Arquitetura técnica</h2>
+        <div class="tabela-rolagem"><table id="arquiteturas"></table></div>
+        <h3>G–H. Metodologia e interface</h3>
+        <p>Veja a página <a href="#metodo">Método</a> e a jornada de 7 etapas em <a href="#investigar">Investigar</a>: mistério → local → evidências → passado → tendência → interpretação → descobertas.</p>
+      </article>
+
+      <article id="p-i" class="bloco">
+        <h2>I. MVP de 48 horas</h2>
+        <p>48 horas é uma hipótese de planejamento.</p>
+        <div class="colunas tres">
+          <div><h3>Obrigatórias</h3><ul><li>Mapa e escolha de local</li><li>Fonte NASA POWER</li><li>Gráfico temporal com tendência</li><li>Mann-Kendall + Theil-Sen</li><li>Interpretação simples</li></ul></div>
+          <div><h3>Desejáveis</h3><ul><li>Comparação de regiões</li><li>Escala mensal sazonal</li><li>Assistente por regras</li><li>Relatório e CSV</li></ul></div>
+          <div><h3>Futuras</h3><ul><li>NDVI (MODIS) e IMERG</li><li>Mapa de tendências por célula</li><li>Pontos de mudança</li><li>Versão em inglês</li></ul></div>
+        </div>
+        <div class="tabela-rolagem"><table id="cronograma"></table></div>
+        <h3>Equipe de cinco pessoas</h3>
+        <div class="tabela-rolagem"><table id="equipe"></table></div>
+        <p>Com 3 ou 4 pessoas: juntar "dados + software" e "UX + apresentação". Dados, estatística e interface podem andar em paralelo desde a hora 4, combinando antes o formato da série mensal.</p>
+      </article>
+
+      <article id="p-j" class="bloco">
+        <h2>J. Exemplo prático</h2>
+        <p>Abra o caso <a href="#casos" data-caso-link="amazonia-temperatura">Temperatura na Amazônia</a>: área de 4° × 4° ao redor de Manaus, temperatura a 2 m da NASA POWER, 1981–2025, médias anuais, Mann-Kendall e Theil-Sen com α = 0,05.</p>
+      </article>
+
+      <article id="p-k" class="bloco">
+        <h2>K. Riscos e alternativas</h2>
+        <div class="tabela-rolagem"><table id="riscos"></table></div>
+      </article>
+
+      <article id="p-l" class="bloco">
+        <h2>L. Pitch de 3 minutos</h2>
+        <div class="tabela-rolagem"><table id="pitch"></table></div>
+        <h3>Roteiro da demonstração</h3>
+        <ol><li>Seleciona uma região (Amazônia).</li><li>Escolhe uma variável (temperatura).</li><li>Define o período (1981–2025).</li><li>Vê a série temporal.</li><li>Executa a análise.</li><li>Lê a conclusão estatística.</li><li>Baixa o CSV ou copia o link para compartilhar.</li></ol>
+      </article>
+
+      <article id="p-m" class="bloco">
+        <h2>M. Próximos passos</h2>
+        <ul id="proximos"></ul>
+        <p class="resposta-final"><b>Qual solução tem o melhor equilíbrio?</b> O Detetive de Tendências (Earth Trend Detective com um assistente que não inventa números): rigor com dois métodos e autocorrelação tratada, dados reais sem login, utilidade para quem não programa e uma demonstração de 1 minuto que responde onde, quanto e com que certeza.</p>
+      </article>
+    </section>
+
+    <!-- GLOSSÁRIO -->
+    <section id="glossario" class="pagina" data-pagina hidden>
+      <h1>Glossário</h1>
+      <label class="campo">Procurar termo <input id="busca-glossario" type="search" placeholder="Ex.: valor-p"></label>
+      <dl class="glossario" id="lista-glossario"></dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados: <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a> (NASA Langley Research Center). Mapa: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Projeto educativo para o NASA Space Apps Challenge 2026; não é um produto oficial da NASA.</p>
+    <p><a href="https://github.com/monica1602/Detetive-de-Tendencias" target="_blank" rel="noopener">Código no GitHub</a></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/estatistica.js"></script>
+  <script src="js/interpretacao.js"></script>
+  <script src="js/nasa.js"></script>
+  <script src="js/assistente.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
