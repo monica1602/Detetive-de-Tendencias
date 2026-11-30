@@ -21,14 +21,15 @@
   var REGRAS_VARIAVEL = [
     [['temperatura maxima', 'maximas', 'calor extremo', 'dias mais quentes'], 'T2M_MAX'],
     [['temperatura minima', 'minimas', 'noites'], 'T2M_MIN'],
+    [['radiacao', 'solar', 'insolacao'], 'ALLSKY_SFC_SW_DWN'],
+    [['umidade especifica', 'vapor'], 'QV2M'],
     [['temperatura do mar', 'temperatura da agua', 'ocean*', 'mar', 'superficie'], 'TS'],
     [['umidade do solo', 'agua no solo', 'solo', 'vegetacao', 'seca agricola'], 'GWETROOT'],
     [['evapotranspiracao', 'evaporacao', 'transpiracao'], 'EVPTRNS'],
-    [['vapor'], 'QV2M'],
     [['umidade', 'umido', 'seco', 'abafado'], 'RH2M'],
     [['chuv*', 'chov*', 'chove', 'precipita*', 'seca', 'secas', 'estiage*'], 'PRECTOTCORR'],
     [['vento', 'ventos'], 'WS2M'],
-    [['radiacao', 'solar', 'sol', 'insolacao'], 'ALLSKY_SFC_SW_DWN'],
+    [['sol'], 'ALLSKY_SFC_SW_DWN'],
     [['nuvem', 'nuvens', 'nebulosidade'], 'CLOUD_AMT'],
     [['temperatura*', 'quente*', 'aquec*', 'esquent*', 'calor', 'frio', 'esfri*'], 'T2M']
   ];
