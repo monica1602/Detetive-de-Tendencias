@@ -75,9 +75,9 @@
     if (ult) return { inicio: Math.max(anoMin, anoMax - Number(ult[1]) + 1), fim: anoMax };
     if (anos.length >= 2) return { inicio: Math.max(anoMin, Math.min(anos[0], anos[1])), fim: Math.min(anoMax, Math.max(anos[0], anos[1])) };
     if (anos.length === 1) {
-      if (/\b(desde|a partir de|de)\s+(19|20)\d\d\b/.test(t)) return { inicio: Math.max(anoMin, anos[0]), fim: anoMax };
       if (/\bantes de\s+(19|20)\d\d\b/.test(t)) return { inicio: anoMin, fim: Math.min(anoMax, anos[0] - 1) };
       if (/\bate\s+(19|20)\d\d\b/.test(t)) return { inicio: anoMin, fim: Math.min(anoMax, anos[0]) };
+      if (/\b(desde|a partir de|de)\s+(19|20)\d\d\b/.test(t)) return { inicio: Math.max(anoMin, anos[0]), fim: anoMax };
     }
     return null;
   }
