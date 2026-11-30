@@ -241,9 +241,9 @@
     Promise.all(consultas.map(function (c) { return extra.salvo && c.casoId ? DT.nasa.dadosDoCaso(c.casoId, c.inicio, c.fim) : DT.nasa.buscar(c); }))
       .then(function (dados) {
         var analises = dados.map(function (d) { return E.analisar(d.registros, { escala: o.escala, alfa: o.alfa, anoInicio: o.inicio, anoFim: o.fim }); });
-        ultimo = { opcoes: o, locais: lista, consultas: consultas, dados: dados, analises: analises, pergunta: $('#pergunta').value.trim() };
+        ultimo = { opcoes: o, locais: lista, consultas: consultas, dados: dados, analises: analises, pergunta: $('#pergunta').value.trim(), link: linkEstado() };
         mostrarResultado(ultimo);
-        history.replaceState(null, '', '#investigar?' + linkEstado());
+        history.replaceState(null, '', '#investigar?' + ultimo.link);
         res.scrollIntoView({ behavior: 'smooth', block: 'start' });
       })
       .catch(function (e) { res.innerHTML = '<div class="erro-grande" role="alert"><h2>Não foi possível investigar</h2><p>' + esc(e.message) + '</p></div>'; })
@@ -285,7 +285,7 @@
     $('#b-imprimir').addEventListener('click', function () { window.print(); });
     $('#b-csv').addEventListener('click', function () { baixarCsv(u, v); });
     $('#b-link').addEventListener('click', function () {
-      var url = location.href.split('#')[0] + '#investigar?' + linkEstado();
+      var url = location.href.split('#')[0] + '#investigar?' + u.link;
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { $('#status-link').textContent = 'Link copiado.'; }, function () { $('#status-link').textContent = url; });
     });
   }
