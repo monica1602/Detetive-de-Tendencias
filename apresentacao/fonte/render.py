@@ -5,6 +5,8 @@ from playwright.sync_api import sync_playwright
 d = pathlib.Path(__file__).parent
 scale = float(sys.argv[1]) if len(sys.argv) > 1 else 1
 (d / "png").mkdir(exist_ok=True)
+for f in (d / "png").glob("s*.png"):
+    f.unlink()
 with sync_playwright() as p:
     b = p.chromium.connect_over_cdp("http://localhost:29229")
     ctx = b.new_context(viewport={"width": 1330, "height": 800}, device_scale_factor=scale)
