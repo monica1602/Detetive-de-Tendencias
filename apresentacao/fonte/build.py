@@ -19,13 +19,13 @@ addEventListener('keydown',e=>{const d=s.map(x=>Math.abs(x.getBoundingClientRect
  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();s[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'});}});})();
 </script>"""
 
-body = (d / "slides.html").read_text()
+body = (d / "slides.html").read_text(encoding="utf-8")
 body = re.sub(r"img/[\w.-]+\.png", lambda m: "data:image/png;base64," + b64(m.group(0)), body)
-css = (d / "style.css").read_text() + ""
+css = (d / "style.css").read_text(encoding="utf-8") + ""
 html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Detetive de Tendências — apresentação</title><style>{fonts}\n{css}</style></head><body>
 {body}
 {nav}</body></html>"""
 out = d.parent / "Detetive_de_Tendencias_apresentacao.html"
-out.write_text(html)
+out.write_text(html, encoding="utf-8")
 print("ok", out, len(html) // 1024, "KB")
