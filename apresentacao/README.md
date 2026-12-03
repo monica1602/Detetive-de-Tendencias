@@ -39,3 +39,7 @@ Requer Python com `playwright`, `pillow` e `python-pptx`, e o Chrome com CDP em 
 5. PDF e PPTX: `python3 fonte/exportar.py`.
 
 Fontes Inter e Source Serif 4, licença SIL Open Font License.
+
+## Vídeo
+
+O vídeo de demonstração do site, com narração e legendas, está em [`video/`](video/).
