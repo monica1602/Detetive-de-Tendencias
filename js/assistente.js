@@ -99,7 +99,7 @@
     if (conceito) return { tipo: 'conceito', conceito: conceito };
     var variavel = acharVariavel(t);
     var regiao = acharRegiao(t, dados.REGIOES);
-    if (regiao && regiao.id === 'rio' && /\bRio\s+(?!de Janeiro)[A-ZÀ-Ý]/.test(pergunta)) regiao = null;
+    if (regiao && regiao.id === 'rio' && /\bRio\s+(?!de\s+Janeiro\b)(?:(?:de|da|do|das|dos)\s+)?[A-ZÀ-Ý]/.test(pergunta)) regiao = null;
     if (regiao && regiao.id === 'atlantico' && variavel === 'T2M') variavel = 'TS';
     if (!variavel && regiao && regiao.id === 'atlantico') variavel = 'TS';
     var periodo = acharPeriodo(t, dados.ANO_MIN, dados.ANO_MAX);
