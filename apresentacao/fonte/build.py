@@ -14,7 +14,7 @@ nav = """<script>
 (function(){const s=[...document.querySelectorAll('.slide')];
 function fit(){const k=Math.min(innerWidth/1330,1);s.forEach(e=>{e.style.zoom=k});}
 addEventListener('resize',fit);fit();
-addEventListener('keydown',e=>{const d=s.map(x=>Math.abs(x.getBoundingClientRect().top)),i=d.indexOf(Math.min(...d));
+addEventListener('keydown',e=>{const d=s.map(x=>Math.abs(x.getBoundingClientRect().top)),fim=scrollY+innerHeight>=document.documentElement.scrollHeight-2,i=fim?s.length-1:d.indexOf(Math.min(...d));
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();s[Math.min(i+1,s.length-1)].scrollIntoView({behavior:'smooth'});}
  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();s[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'});}});})();
 </script>"""
