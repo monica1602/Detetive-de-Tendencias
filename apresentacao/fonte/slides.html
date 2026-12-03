@@ -1,0 +1,219 @@
+<!-- 1 CAPA -->
+<section class="slide" style="background:linear-gradient(120deg,#0a2350 0%,#0b3d91 60%,#0b5cad 100%)">
+  <div class="pad" style="top:150px;width:640px;color:#fff">
+    <div class="kicker" style="color:#ffb38a">Site educativo com dados da NASA</div>
+    <h1 style="color:#fff">Detetive de<br><span style="color:#ffb38a">Tendências</span></h1>
+    <p class="sub" style="color:#dbe6f5;font-size:25px;margin-top:16px">Descubra o que está mudando no clima de qualquer lugar: <b>onde, quanto e com que certeza</b>.</p>
+    <div style="margin-top:38px;border-left:3px solid #ffb38a;padding-left:16px">
+      <p style="font-size:21px;font-weight:700">monica1602.github.io/Detetive-de-Tendencias</p>
+      <p style="font-size:15px;margin-top:4px;color:#c9d6ea">Gratuito · sem login · funciona no computador e no celular</p>
+    </div>
+  </div>
+  <div class="shot" style="left:720px;top:120px;width:520px;height:325px;transform:rotate(2deg)"><img src="img/inicio.png"></div>
+  <div class="shot" style="left:800px;top:400px;width:440px;height:145px;transform:rotate(-3deg)"><img src="img/grafico.png" style="object-fit:contain"></div>
+</section>
+
+<!-- 2 O QUE E -->
+<section class="slide">
+  <div class="pad" style="right:640px">
+    <div class="kicker">O que é</div>
+    <h2>Um detetive para os dados do clima</h2>
+    <p class="sub">Você escolhe um lugar e uma variável. O site busca 45 anos de dados da NASA, faz as contas e explica a resposta em português simples.</p>
+  </div>
+  <div style="position:absolute;left:64px;top:330px;width:560px;display:grid;gap:12px">
+    <div class="box"><h3>Pergunta simples</h3><p>“A temperatura na Amazônia está aumentando?” “Está chovendo menos no Nordeste?”</p></div>
+    <div class="box"><h3>Resposta com números</h3><p>Direção, taxa por década, intervalo de confiança e valor-p.</p></div>
+    <div class="box"><h3>Explicação honesta</h3><p>O que o resultado quer dizer, o que ele <b>não</b> quer dizer e quais são as limitações.</p></div>
+  </div>
+  <div class="shot" style="left:660px;top:110px;width:570px;height:356px"><img src="img/inicio.png"></div>
+  <p class="cap" style="left:660px;top:476px;width:570px">Página inicial do site</p>
+  <div style="position:absolute;left:660px;top:520px;width:570px">
+    <span class="tag">Dados reais da NASA POWER</span><span class="tag">1981–2025</span><span class="tag">Qualquer lugar do planeta</span><span class="tag">13 variáveis</span><span class="tag">Sem instalar nada</span>
+  </div>
+  <div class="foot"><span>Detetive de Tendências</span><span>2</span></div>
+</section>
+
+<!-- 3 COMO FUNCIONA -->
+<section class="slide">
+  <div class="pad" style="right:600px">
+    <div class="kicker">Como funciona</div>
+    <h2>Uma investigação em poucos cliques</h2>
+  </div>
+  <div style="position:absolute;left:64px;top:180px;width:560px">
+    <div class="passo"><span class="num">1</span><div><b>Faça uma pergunta</b><span>Opcional; serve de título do relatório.</span></div></div>
+    <div class="passo"><span class="num">2</span><div><b>Escolha o lugar</b><span>Clique no mapa, busque pelo nome ou use uma região pronta. Ponto (~50 km) ou área de 2° a 10°.</span></div></div>
+    <div class="passo"><span class="num">3</span><div><b>Escolha a variável</b><span>Temperatura, chuva, umidade, água no solo, vento, radiação solar, nuvens...</span></div></div>
+    <div class="passo"><span class="num">4</span><div><b>Defina o período</b><span>Anos inicial e final, escala anual ou mensal e nível de significância.</span></div></div>
+    <div class="passo"><span class="num">5</span><div><b>Clique em Investigar</b><span>Gráfico, números e explicação aparecem em segundos.</span></div></div>
+  </div>
+  <div class="shot" style="left:650px;top:60px;width:580px;height:600px"><img src="img/formulario.png" style="object-position:top center"></div>
+  <div class="foot"><span>Detetive de Tendências</span><span>3</span></div>
+</section>
+
+<!-- 4 DADOS -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Os dados</div>
+    <h2>Dados da NASA, direto da fonte</h2>
+    <p class="sub" style="max-width:1100px">O site consulta a API <b>NASA POWER</b> (NASA Langley), que reúne a reanálise MERRA-2 e produtos de satélite numa grade de cerca de 50 km, com dados mensais desde 1981.</p>
+  </div>
+  <div style="position:absolute;left:64px;top:250px;width:1152px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="box"><h3>Atmosfera</h3><p>Temperatura média, máxima e mínima · umidade relativa e específica · vento · radiação solar · nuvens</p></div>
+    <div class="box"><h3>Água</h3><p>Chuva (precipitação corrigida) · evapotranspiração</p></div>
+    <div class="box"><h3>Superfície e oceano</h3><p>Temperatura da superfície da terra ou do mar · umidade do solo superficial e na zona das raízes</p></div>
+  </div>
+  <div style="position:absolute;left:64px;top:440px;width:1152px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="box"><h3>Qualquer lugar</h3><p>Ponto ou área no mapa; a área usa média ponderada pela latitude.</p></div>
+    <div class="box"><h3>Rastreável</h3><p>Cada resultado mostra a fonte, a URL da consulta e a data.</p></div>
+    <div class="box"><h3>Dados ausentes</h3><p>Valores de preenchimento (−999) são descartados; anos incompletos não entram na média anual.</p></div>
+    <div class="box"><h3>Plano B</h3><p>Se a API estiver fora do ar, os estudos de caso usam dados já salvos.</p></div>
+  </div>
+  <div class="foot"><span>Detetive de Tendências</span><span>4</span></div>
+</section>
+
+<!-- 5 RESULTADO -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">O resultado</div>
+    <h2>A tendência, com os números que importam</h2>
+  </div>
+  <div class="shot" style="left:64px;top:140px;width:1152px;height:110px"><img src="img/selos.png" style="object-fit:contain;background:#fff"></div>
+  <div class="shot" style="left:64px;top:268px;width:800px;height:264px"><img src="img/grafico.png" style="object-fit:contain"></div>
+  <div style="position:absolute;left:890px;top:268px;width:326px;display:grid;gap:10px">
+    <div class="box" style="padding:10px 14px"><h3>Direção</h3><p>Aumento, diminuição ou sem evidência suficiente.</p></div>
+    <div class="box" style="padding:10px 14px"><h3>Taxa por década</h3><p>Quanto muda a cada 10 anos, com intervalo de confiança.</p></div>
+    <div class="box" style="padding:10px 14px"><h3>Valor-p</h3><p>Se a tendência pode ser só acaso.</p></div>
+  </div>
+  <p style="position:absolute;left:64px;top:552px;width:1152px;font-size:16px;color:#3d4a55">Exemplo: temperatura do ar na Amazônia central, 1981–2025. A linha vermelha é a tendência (Theil-Sen); a faixa cinza é a incerteza da regressão.</p>
+  <p style="position:absolute;left:64px;top:600px;width:1152px;font-size:22px;color:var(--azul)"><b>+0,31 °C por década</b> (IC 95%: +0,18 a +0,47) · valor-p &lt; 0,0001 · <b>+1,4 °C</b> em 45 anos</p>
+  <div class="foot"><span>Detetive de Tendências</span><span>5</span></div>
+</section>
+
+<!-- 6 INTERPRETACAO -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Interpretação</div>
+    <h2>Explicado em linguagem simples, com as limitações</h2>
+  </div>
+  <div class="shot" style="left:64px;top:140px;width:720px;height:188px"><img src="img/interpretacao.png" style="object-fit:contain"></div>
+  <div class="shot" style="left:64px;top:346px;width:720px;height:320px"><img src="img/painel.png" style="object-position:top left"></div>
+  <div style="position:absolute;left:820px;top:140px;width:396px;display:grid;gap:12px">
+    <div class="box"><h3>O que mudou e quanto</h3><p>Texto gerado a partir dos números, sem inventar nada.</p></div>
+    <div class="box"><h3>Significativo ≠ importante</h3><p>Compara a mudança com a variação natural de um ano para outro.</p></div>
+    <div class="box"><h3>Associação não é causa</h3><p>O site diz o que mudou, não por que mudou.</p></div>
+    <div class="box"><h3>Limitações sempre visíveis</h3><p>Resolução de ~50 km, reanálise não é estação, tendência não é previsão.</p></div>
+  </div>
+  <div class="foot"><span>Detetive de Tendências</span><span>6</span></div>
+</section>
+
+<!-- 7 CALCULO -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Por dentro do cálculo</div>
+    <h2>Métodos estatísticos usados na ciência do clima</h2>
+    <p class="sub">Tudo roda no navegador e foi conferido com bibliotecas científicas (scipy e pymannkendall).</p>
+  </div>
+  <div style="position:absolute;left:64px;top:220px;width:1152px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="box"><h3>Mann-Kendall</h3><p>Teste principal: existe tendência? Não exige dados “bem-comportados” e resiste a valores extremos.</p></div>
+    <div class="box"><h3>Theil-Sen</h3><p>Mede a taxa de mudança pela mediana das inclinações; pouco sensível a anos atípicos.</p></div>
+    <div class="box"><h3>Regressão linear</h3><p>Segunda opinião: taxa, intervalo de confiança de 95% e R².</p></div>
+    <div class="box"><h3>Autocorrelação</h3><p>Se um ano depende do anterior, usa Mann-Kendall com pré-branqueamento para evitar falso positivo.</p></div>
+    <div class="box"><h3>Escala mensal</h3><p>Anomalias em relação a 1991–2020 e Mann-Kendall sazonal, sem confundir estação do ano com tendência.</p></div>
+    <div class="box"><h3>Qualidade</h3><p>Exige pelo menos 10 anos, conta meses ausentes e avisa sobre comparações múltiplas.</p></div>
+  </div>
+  <div class="box" style="position:absolute;left:64px;top:540px;width:1152px;background:#fff4ec;border-color:#f3b393">
+    <h3 style="color:#b4451a">Regra de decisão conservadora</h3>
+    <p>Só declara tendência quando o valor-p é menor que α <b>e</b> a inclinação aponta na mesma direção do teste. Se os métodos discordam, o site avisa em vez de afirmar.</p>
+  </div>
+  <div class="foot"><span>Detetive de Tendências</span><span>7</span></div>
+</section>
+
+<!-- 8 MENSAL E COMPARACAO -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Mais análises</div>
+    <h2>Escala mensal e comparação entre regiões</h2>
+  </div>
+  <div class="shot" style="left:64px;top:140px;width:640px;height:212px"><img src="img/mensal.png" style="object-fit:contain"></div>
+  <p class="cap" style="left:64px;top:360px;width:640px">Anomalias mensais de chuva: Sertão nordestino (A) e Curitiba (B), 1990–2025</p>
+  <div class="shot" style="left:64px;top:400px;width:640px;height:122px"><img src="img/comparacao.png" style="object-fit:contain"></div>
+  <div class="shot" style="left:740px;top:140px;width:476px;height:157px"><img src="img/ciclo.png" style="object-fit:contain"></div>
+  <p class="cap" style="left:740px;top:304px;width:476px">Ciclo sazonal da temperatura na Amazônia central</p>
+  <div style="position:absolute;left:740px;top:340px;width:476px;display:grid;gap:12px">
+    <div class="box"><h3>Duas regiões lado a lado</h3><p>Mesma variável e período; a tabela diz se os intervalos de confiança se sobrepõem.</p></div>
+    <div class="box"><h3>Anomalias e ciclo sazonal</h3><p>Mostra quanto cada mês fugiu do normal e como a variável se comporta ao longo do ano.</p></div>
+  </div>
+  <p style="position:absolute;left:64px;top:560px;width:1152px;font-size:17px;color:#3d4a55">No exemplo, Curitiba tem <b>diminuição</b> de chuva (−0,37 mm/dia por década), enquanto o Sertão <b>não mostra evidência</b>: os métodos discordam na direção, e o site não afirma tendência.</p>
+  <div class="foot"><span>Detetive de Tendências</span><span>8</span></div>
+</section>
+
+<!-- 9 CASOS -->
+<section class="slide">
+  <div class="pad" style="right:560px">
+    <div class="kicker">Estudos de caso</div>
+    <h2>Cinco investigações prontas</h2>
+    <p class="sub">Um clique abre a análise completa, com a pergunta, por que ela importa e o que observar.</p>
+  </div>
+  <div style="position:absolute;left:64px;top:280px;width:640px">
+    <table>
+      <thead><tr><th>Caso (1981–2025)</th><th>Taxa por década</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Temperatura na Amazônia</td><td>+0,31 °C</td><td class="up">Aumento</td></tr>
+        <tr><td>Chuva no Sertão nordestino</td><td>−0,04 mm/dia</td><td class="none">Sem evidência</td></tr>
+        <tr><td>Temperatura em São Paulo</td><td>+0,39 °C</td><td class="up">Aumento</td></tr>
+        <tr><td>Água no solo do Cerrado</td><td>−0,013</td><td class="down">Diminuição</td></tr>
+        <tr><td>Superfície do Atlântico Sul</td><td>+0,21 °C</td><td class="up">Aumento</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:#6f7a80;margin-top:8px">Escala anual, α = 0,05. Dados NASA POWER salvos no site.</p>
+  </div>
+  <div class="shot" style="left:740px;top:46px;width:476px;height:620px"><img src="img/casos.png"></div>
+  <div class="foot"><span>Detetive de Tendências</span><span>9</span></div>
+</section>
+
+<!-- 10 ASSISTENTE -->
+<section class="slide">
+  <div class="pad" style="right:620px">
+    <div class="kicker">Assistente do Detetive</div>
+    <h2>Pergunte em português</h2>
+    <p class="sub">O assistente entende a pergunta, escolhe lugar, variável e período, roda a análise e explica o resultado.</p>
+  </div>
+  <div style="position:absolute;left:64px;top:300px;width:560px;display:grid;gap:12px">
+    <div class="box"><h3>Sem IA generativa</h3><p>Funciona por regras. Todos os números vêm do cálculo estatístico; se não entender, pede ajuda em vez de adivinhar.</p></div>
+    <div class="box"><h3>Entende</h3><p>Lugares (“Nordeste”, “Curitiba”), variáveis (“chuva”, “calor”, “solo”), períodos (“desde 1990”, “últimos 20 anos”) e conceitos (“O que é valor-p?”).</p></div>
+  </div>
+  <div class="shot" style="left:690px;top:50px;width:520px;height:616px"><img src="img/assistente.png" style="object-position:top center"></div>
+  <div class="foot"><span>Detetive de Tendências</span><span>10</span></div>
+</section>
+
+<!-- 11 COMPARTILHAR -->
+<section class="slide">
+  <div class="pad" style="right:480px">
+    <div class="kicker">Descobertas</div>
+    <h2>Leve o resultado com você</h2>
+  </div>
+  <div style="position:absolute;left:64px;top:170px;width:700px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="box"><h3>Relatório em PDF</h3><p>Versão para imprimir, com gráfico, números e limitações.</p></div>
+    <div class="box"><h3>Dados em CSV</h3><p>Série mensal completa para abrir no Excel ou no Python.</p></div>
+    <div class="box"><h3>Link compartilhável</h3><p>Abre exatamente a mesma investigação em outro computador.</p></div>
+    <div class="box"><h3>Próximas perguntas</h3><p>Sugere variáveis relacionadas e comparação com outra região.</p></div>
+    <div class="box"><h3>Método e fontes</h3><p>Página com o passo a passo da análise e os conjuntos de dados da NASA.</p></div>
+    <div class="box"><h3>Glossário</h3><p>Tendência, anomalia, valor-p, reanálise e outros termos explicados.</p></div>
+  </div>
+  <div class="shot" style="left:830px;top:40px;width:300px;height:649px;border-radius:26px;border:8px solid #1d2733"><img src="img/celular.png"></div>
+  <p class="cap" style="left:1140px;top:330px;width:120px">Também no celular</p>
+  <div class="foot"><span>Detetive de Tendências</span><span>11</span></div>
+</section>
+
+<!-- 12 FIM -->
+<section class="slide" style="background:linear-gradient(120deg,#0a2350 0%,#0b3d91 60%,#0b5cad 100%)">
+  <div class="pad" style="top:170px;color:#fff;width:1100px">
+    <div class="kicker" style="color:#ffb38a">Experimente</div>
+    <h1 style="color:#fff;font-size:64px">O que mudou, onde, quanto<br>e com que certeza.</h1>
+    <div style="margin-top:50px;border-left:3px solid #ffb38a;padding-left:18px">
+      <p style="font-size:28px;font-weight:700">monica1602.github.io/Detetive-de-Tendencias</p>
+      <p style="font-size:18px;margin-top:8px;color:#c9d6ea">Código aberto: github.com/monica1602/Detetive-de-Tendencias</p>
+    </div>
+    <p style="margin-top:60px;font-size:15px;color:#c9d6ea">Dados: NASA POWER (NASA Langley Research Center) · Mapa: © colaboradores do OpenStreetMap · Projeto educativo, não é um produto oficial da NASA.</p>
+  </div>
+</section>
