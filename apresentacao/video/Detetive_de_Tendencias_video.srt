@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:07,101
+Este é o Detetive de Tendências, um site gratuito que mostra o que está mudando no clima de qualquer lugar do planeta.
+
+2
+00:00:07,101 --> 00:00:08,906
+Ele responde a três perguntas:
+
+3
+00:00:08,906 --> 00:00:12,456
+onde, quanto e com que certeza, usando dados reais da NASA.
+
+4
+00:00:12,956 --> 00:00:17,702
+Para começar, vamos abrir um dos estudos de caso prontos:
+
+5
+00:00:17,702 --> 00:00:22,364
+a temperatura do ar na Amazônia central, de 1981 a 2025.
+
+6
+00:00:22,864 --> 00:00:30,307
+O site busca os dados mensais da NASA POWER, calcula as médias de cada ano e mostra a série histórica.
+
+7
+00:00:30,307 --> 00:00:35,195
+A linha vermelha é a tendência, e a faixa cinza mostra a incerteza.
+
+8
+00:00:35,195 --> 00:00:36,728
+No topo, o resultado:
+
+9
+00:00:36,728 --> 00:00:41,252
+aumento de 0,31 grau por década, com valor p menor que 0,0001.
+
+10
+00:00:41,252 --> 00:00:44,608
+Ou seja, é muito improvável que seja só acaso.
+
+11
+00:00:45,108 --> 00:00:48,336
+Logo abaixo vem a explicação em linguagem simples:
+
+12
+00:00:48,336 --> 00:00:54,792
+em 45 anos, a temperatura subiu cerca de 1,4 grau, mais que a variação natural de um ano para outro.
+
+13
+00:00:54,792 --> 00:01:01,700
+O painel mostra os testes estatísticos, como Mann-Kendall e Theil-Sen, e o site sempre lista as limitações.
+
+14
+00:01:01,700 --> 00:01:04,476
+Ele diz o que mudou, mas não por que mudou.
+
+15
+00:01:04,976 --> 00:01:07,657
+Também dá para investigar qualquer lugar.
+
+16
+00:01:07,657 --> 00:01:12,693
+Vamos buscar Curitiba, escolher a chuva como variável e clicar em Investigar.
+
+17
+00:01:12,693 --> 00:01:14,720
+O site consulta a NASA ao vivo.
+
+18
+00:01:15,220 --> 00:01:23,592
+Em Curitiba, a chuva diminuiu cerca de 0,24 milímetro por dia a cada década, com valor p de 0,006.
+
+19
+00:01:23,592 --> 00:01:27,436
+Uma tendência estatisticamente significativa.
+
+20
+00:01:27,936 --> 00:01:31,273
+Também é possível comparar duas regiões, mês a mês.
+
+21
+00:01:31,273 --> 00:01:33,693
+Aqui, o Sertão nordestino e Curitiba.
+
+22
+00:01:33,693 --> 00:01:42,264
+O site tira o efeito das estações do ano, mostra quanto cada mês fugiu do normal e diz se as duas regiões mudam de forma diferente.
+
+23
+00:01:42,764 --> 00:01:46,414
+Quem preferir pode perguntar em português ao assistente.
+
+24
+00:01:46,414 --> 00:01:47,196
+Por exemplo:
+
+25
+00:01:47,196 --> 00:01:49,999
+está chovendo menos no Nordeste desde 1990?
+
+26
+00:01:49,999 --> 00:01:55,082
+Ele escolhe a região, a variável e o período, roda a mesma análise e responde:
+
+27
+00:01:55,082 --> 00:01:57,754
+não há evidência suficiente de tendência.
+
+28
+00:01:57,754 --> 00:02:03,164
+O assistente não usa inteligência artificial generativa, então não inventa números.
+
+29
+00:02:03,664 --> 00:02:10,155
+Cada investigação pode virar um relatório em PDF, uma planilha com os dados ou um link para compartilhar.
+
+30
+00:02:10,155 --> 00:02:15,472
+E o site ainda explica o método passo a passo e tem um glossário com os termos usados.
+
+31
+00:02:15,972 --> 00:02:17,614
+Detetive de Tendências:
+
+32
+00:02:17,614 --> 00:02:21,683
+dados da NASA, estatística rigorosa e explicação simples.
+
+33
+00:02:21,683 --> 00:02:24,396
+De graça, no computador ou no celular.

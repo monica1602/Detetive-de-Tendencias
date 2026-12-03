@@ -1,0 +1,12 @@
+[
+ ["home", "Este é o Detetive de Tendências, um site gratuito que mostra o que está mudando no clima de qualquer lugar do planeta. Ele responde a três perguntas: onde, quanto e com que certeza, usando dados reais da NASA."],
+ ["casos", "Para começar, vamos abrir um dos estudos de caso prontos: a temperatura do ar na Amazônia central, de 1981 a 2025."],
+ ["result", "O site busca os dados mensais da NASA POWER, calcula as médias de cada ano e mostra a série histórica. A linha vermelha é a tendência, e a faixa cinza mostra a incerteza. No topo, o resultado: aumento de 0,31 grau por década, com valor p menor que 0,0001. Ou seja, é muito improvável que seja só acaso."],
+ ["interp", "Logo abaixo vem a explicação em linguagem simples: em 45 anos, a temperatura subiu cerca de 1,4 grau, mais que a variação natural de um ano para outro. O painel mostra os testes estatísticos, como Mann-Kendall e Theil-Sen, e o site sempre lista as limitações. Ele diz o que mudou, mas não por que mudou."],
+ ["livre1", "Também dá para investigar qualquer lugar. Vamos buscar Curitiba, escolher a chuva como variável e clicar em Investigar. O site consulta a NASA ao vivo."],
+ ["livre2", "Em Curitiba, a chuva diminuiu cerca de 0,24 milímetro por dia a cada década, com valor p de 0,006. Uma tendência estatisticamente significativa."],
+ ["comparar", "Também é possível comparar duas regiões, mês a mês. Aqui, o Sertão nordestino e Curitiba. O site tira o efeito das estações do ano, mostra quanto cada mês fugiu do normal e diz se as duas regiões mudam de forma diferente."],
+ ["assist", "Quem preferir pode perguntar em português ao assistente. Por exemplo: está chovendo menos no Nordeste desde 1990? Ele escolhe a região, a variável e o período, roda a mesma análise e responde: não há evidência suficiente de tendência. O assistente não usa inteligência artificial generativa, então não inventa números."],
+ ["export", "Cada investigação pode virar um relatório em PDF, uma planilha com os dados ou um link para compartilhar. E o site ainda explica o método passo a passo e tem um glossário com os termos usados."],
+ ["end", "Detetive de Tendências: dados da NASA, estatística rigorosa e explicação simples. De graça, no computador ou no celular."]
+]
